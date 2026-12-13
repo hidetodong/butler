@@ -4,6 +4,10 @@
 
 每个版本聚合自上次发布以来收口的若干迭代（ITER），**只引用** `.ai/ITERATIONS.md` 与 `.ai/deliveries/`，不复述迭代细节。版本号机器真源是仓库根 `VERSION` 文件。
 
+## [4.1.1] - 2026-12-13
+
+不改变工作流与规则行为的品牌视觉修订版（PATCH），聚合 ITER-0129：新增同心真源系列项目 Logo 资产（深浅与单色 SVG、横向字标及 512×512 PNG），在 `README.md` 顶部接入深浅自适应展示，并为 Codex 插件配置品牌色与深浅/输入框图标。迭代交付见 `.ai/deliveries/ITER-0129-brand-logo-assets.md`，迭代时间线见 `.ai/ITERATIONS.md`，升级动作见 `migrations/v4.1.1.md`。
+
 ## [4.1.0] - 2026-12-13
 
 向后兼容的能力新增版（MINOR），聚合 ITER-0127–ITER-0128：将 Grok CLI 接成正式宿主（软链技能目录与写文件工具名门禁映射），并在 v4.0.0 基线上恢复 `/butler:progress` 与 `$butler-progress` 只读进度命令（含 `talk` / 「口述」字符图输出，配置口径对齐两开关）。迭代交付见 `.ai/deliveries/ITER-0127-grok-cli-host.md` 与 `.ai/deliveries/ITER-0128-restore-progress-oral-output.md`，迭代时间线见 `.ai/ITERATIONS.md`，升级动作见 `migrations/v4.1.0.md`。
