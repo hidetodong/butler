@@ -1,17 +1,17 @@
 <!-- butler-artifact-template: 1.0.0 artifact=concept -->
-# CONCEPT — ITER-0128 · 恢复进度命令并保留口述输出
+# CONCEPT — ITER-0129 · 新增项目 Logo 资产并接入 README 与 Codex 插件
 
 ## Current Understanding
 
-- 用户明确要求在 `v4.0.0` 主线上恢复 `/butler:progress`（与 `$butler-progress`）只读进度命令，并完整保留此前实现的 `talk` / 「口述」人话与字符图输出能力。
-- 需要同步对齐 `v4.0.0` 架构变更：`butler.config.json` 已移除 `preference` 开关（仅保留 `dangerous`、`independent_review` 与 `profiles`），且业务工作流数量、注册表投影、路由样例与校验测试需一并闭环。
+- 为 Butler 确立统一的视觉标识（同心真源图形：暖铜金核心象征唯一规则与状态真源，闭合深灰中环象征零漂移共享协议，外三道 120° 圆弧呼应规则三层与渐进三级），配色固定为深墨 `#0F172A` / 银白 `#F8FAFC` 配暖铜金 `#C99A3B` / `#E2B857`，全程无尖角。
+- 本迭代在 `v4.1.0`（含 `ITER-0127` 与 `ITER-0128`）之后独立推进，输出全套仓库级与 Codex 插件级视觉资产，并接入 `README.md` 与 `plugins/butler/.codex-plugin/plugin.json`。
 
 ## Scope
 
-- 恢复 `.claude/commands/butler/progress.md` 与 `plugins/butler/skills/butler-progress/SKILL.md`（保留 `brief`、`talk` / 「口述」、完整九段报告三条分支，配置口径对齐 `v4.0.0` 两开关）。
-- 在 `workflows/registry.json`、`workflows/router-examples.json`、`plugins/butler/.codex-plugin/plugin.json` 及 `.agents/skills/butler-progress` 重新注册并同步生成 `openai.yaml`、`docs/workflows.md` 与 `.ai/OVERVIEW.md`。
-- 同步更新校验脚本、单测断言与人读文档（`README.md`、`HUMAN_GUIDE.md`、`Coder/README.md`、`docs/codex-compatibility.md`）。
+- 在 `assets/` 新增深浅两版纯图形标 SVG、单色 `currentColor` SVG、深浅两版横向字标 SVG 与 `512×512` 深墨底高精 PNG。
+- 在 `README.md` 顶部通过 `<picture>` 标签实现 GitHub 深浅主题自适应展示。
+- 在 `plugins/butler/assets/` 新增插件内嵌 SVG 资产，并在 `plugins/butler/.codex-plugin/plugin.json` 配置 `brandColor`、`composerIcon`、`logo` 与 `logoDark`。
 
 ## Open Questions / Risks
 
-- 本机终端环境缺少 `uv`，`scripts/verify-ci.sh` 的顶层 `uv` 版本门禁需在带 `uv 0.9.28` 的环境复跑；仓库 `.venv` 下的全量单测与插件校验可直接验证。
+- 不改动任何规则正文、Hook 门禁或状态机契约。

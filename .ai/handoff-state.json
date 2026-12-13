@@ -1,11 +1,11 @@
 {
-  "handoff_sha256": "202d13059f925f9db505ab2ca0edf93c5110ce50fb6357d328a633c307ffecc5",
+  "handoff_sha256": "c1351100f616390888ae7ca5a7c44d4ee123085591ab4a6a8e0f3cabb0caceef",
   "schema_version": 1,
   "snapshot": {
     "decisions": [],
     "iteration": "none",
     "milestone": "none",
-    "next": "切 v4.1.0 发布，再推进 ITER-0129（项目 Logo 资产与接入）。",
+    "next": "交付即止。当前无 active Milestone / Iteration，不自动启动任何 deferred 候办。",
     "phase": "Iteration Closed",
     "pointers": [
       ".ai/task-state.md",
@@ -13,16 +13,16 @@
       ".ai/MILESTONES.md"
     ],
     "risks": [],
-    "status": "ITER-0128 已收口。在 v4.0.0 基线上恢复 `/butler:progress`（含口述输出），交付见 `.ai/deliveries/ITER-0128-restore-progress-oral-output.md`。"
+    "status": "ITER-0129 已收口。新增项目 Logo 资产并接入 README 与 Codex 插件，交付见 `.ai/deliveries/ITER-0129-brand-logo-assets.md`。"
   },
   "sources": [
     {
       "path": ".ai/task-state.md",
-      "sha256": "34c9220553f7ff7081122ddc7f56e5f6e8256de365b63c9f9254118b9841f1d2"
+      "sha256": "7af0e3f7e285272c2c6db1c178cd0bb6a5ff371116dec0d138b9e64943364c52"
     },
     {
       "path": ".ai/ITERATIONS.md",
-      "sha256": "866d5f960b2a18e67b9d7a0caaaecf5a4ab8f29978b16c94b59bc555bc4a69da"
+      "sha256": "9c654352e1effd250a930ea8f1a69d15dfcd7ec34404142ca0520fddcb296c15"
     },
     {
       "path": ".ai/MILESTONES.md",

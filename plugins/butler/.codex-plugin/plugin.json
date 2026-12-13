@@ -19,6 +19,10 @@
     "longDescription": "Route natural-language requests across Butler's auditable workflows, including session-to-iteration intake, inbox, PRD, milestone, review, ideation, progress, convergence, dangerous, setup, initialization, and upgrade, while keeping the Butler rule repository as the single source of truth.",
     "developerName": "Butler maintainers",
     "category": "Productivity",
+    "brandColor": "#C99A3B",
+    "composerIcon": "assets/composer-icon.svg",
+    "logo": "assets/logo-light.svg",
+    "logoDark": "assets/logo-dark.svg",
     "capabilities": [
       "Workflow",
       "Read",

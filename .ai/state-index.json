@@ -2,10 +2,10 @@
   "hot_limit": 20,
   "ledgers": {
     "iterations": {
-      "cold_count": 108,
+      "cold_count": 109,
       "hot_count": 20,
-      "hot_sha256": "866d5f960b2a18e67b9d7a0caaaecf5a4ab8f29978b16c94b59bc555bc4a69da",
-      "max_used": 128,
+      "hot_sha256": "9c654352e1effd250a930ea8f1a69d15dfcd7ec34404142ca0520fddcb296c15",
+      "max_used": 129,
       "routing": {
         "directory": ".ai/history/iterations",
         "minimum_width": 6,
@@ -13,7 +13,7 @@
         "receipt_suffix": ".json",
         "scheme": "fixed-range-v1"
       },
-      "row_count": 128,
+      "row_count": 129,
       "shard_count": 3
     },
     "milestones": {

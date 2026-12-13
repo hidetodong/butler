@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0129-assets",
+  "iteration": "ITER-0129",
+  "ac_ids": [
+    "AC1"
+  ],
+  "command": {
+    "argv": [
+      "python",
+      "-c",
+      "import struct, xml.etree.ElementTree as ET; from pathlib import Path; svgs = sorted(Path(\"assets\").glob(\"*.svg\")) + sorted(Path(\"plugins/butler/assets\").glob(\"*.svg\")); assert len(svgs) == 8; [ET.parse(p) for p in svgs]; png = Path(\"assets/logo-icon.png\").read_bytes(); assert png[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\"; w, h = struct.unpack(\">II\", png[16:24]); assert (w, h) == (512, 512); print(f\"[OK] {len(svgs)} SVGs valid + PNG {w}x{h}\")"
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:48:43.593Z",
+  "finished_at": "2026-12-13T06:48:43.642Z",
+  "duration_ms": 49,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 32,
+    "captured_bytes": 32,
+    "sha256": "62e5bc4858ccf3c6c7fa1cd4928809d2b24e84a8ea71f1d50720ba6c0fcb05e5",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 0,
+    "captured_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "truncated": false
+  }
+}

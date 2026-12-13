@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg" />
+  <img alt="Butler logo" src="assets/logo-light.svg" width="88" height="88" />
+</picture>
+
 # Butler
 
 **面向 AI 工程协作的验收导向 SOP**

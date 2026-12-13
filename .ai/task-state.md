@@ -3,8 +3,8 @@
 - 当前迭代：无 active
 - 当前里程碑：无 active
 - 阶段：Iteration Closed
-- 状态：ITER-0128 已收口。在 v4.0.0 基线上恢复 `/butler:progress`（含口述输出），交付见 `.ai/deliveries/ITER-0128-restore-progress-oral-output.md`。
-- 下一动作：切 v4.1.0 发布，再推进 ITER-0129（项目 Logo 资产与接入）。
+- 状态：ITER-0129 已收口。新增项目 Logo 资产并接入 README 与 Codex 插件，交付见 `.ai/deliveries/ITER-0129-brand-logo-assets.md`。
+- 下一动作：交付即止。当前无 active Milestone / Iteration，不自动启动任何 deferred 候办。
 
 # Goal Calibration
 

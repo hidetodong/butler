@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0129-links-registry",
+  "iteration": "ITER-0129",
+  "ac_ids": [
+    "AC2",
+    "AC3"
+  ],
+  "command": {
+    "argv": [
+      "bash",
+      "-c",
+      "python scripts/check-markdown-links.py --root . && python scripts/test-workflow-registry.py"
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:48:45.087Z",
+  "finished_at": "2026-12-13T06:48:46.136Z",
+  "duration_ms": 1050,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 339,
+    "captured_bytes": 339,
+    "sha256": "47c8e225144ffb5b8b4bc3d32a4da3aaf9ab5132af71822fc59a414d6b218fce",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 2217,
+    "captured_bytes": 2217,
+    "sha256": "a31fbfdaebbd176266ff52e1099b3872fa62ea91d5a7e43bc1344ee3cf1f3064",
+    "truncated": false
+  }
+}

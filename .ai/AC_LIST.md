@@ -3,37 +3,34 @@
 ACK 日期: 2026-12-13
 ---
 <!-- butler-artifact-template: 1.0.0 artifact=acceptance -->
-# AC_LIST — ITER-0128
+# AC_LIST — ITER-0129
 
 ## Goal
 
-- 在 `v4.0.0` 主线上恢复 `/butler:progress` 与 `$butler-progress`，保留完整九段报告、`brief` 一行摘要与 `talk` / 「口述」字符图输出。
-- 所有工作流注册表投影、插件校验、配置消费者测试与文档计数保持一致。
+- 为 Butler 交付完整的深浅双主题与单色矢量 Logo 资产及 512×512 头像 PNG。
+- 将 Logo 接入 `README.md` 顶部和 Codex 插件元数据，并通过全部官方插件与链接校验。
 
 ## In Scope
 
-- `.claude/commands/butler/progress.md`、`plugins/butler/skills/butler-progress/SKILL.md`、生成后的 `agents/openai.yaml` 与 `.agents/skills/butler-progress` 软链。
-- `workflows/registry.json`、`workflows/router-examples.json`、`plugins/butler/.codex-plugin/plugin.json`、`docs/workflows.md`。
-- `scripts/sync-workflow-registry.py`、`scripts/verify-codex-workflows.sh`、`scripts/test-goal-host-wiring.py`、`tools/codex-validators/test_vendored_validators.py`、`tools/project-config/tests/test_consumers.py`。
-- `README.md`、`HUMAN_GUIDE.md`、`Coder/README.md`、`docs/codex-compatibility.md`。
+- `assets/logo-light.svg`、`assets/logo-dark.svg`、`assets/logo-mono.svg`、`assets/logo-lockup-light.svg`、`assets/logo-lockup-dark.svg`、`assets/logo-icon.png`。
+- `plugins/butler/assets/logo-light.svg`、`plugins/butler/assets/logo-dark.svg`、`plugins/butler/assets/composer-icon.svg`。
+- `README.md` 顶部 `<picture>` 展示块与 `plugins/butler/.codex-plugin/plugin.json` 的 `brandColor` / `composerIcon` / `logo` / `logoDark` 字段。
 
 ## Out of Scope
 
-- 不修改任何其他工作流或已退役的 `preference` 开关。
-- 本迭代不含品牌 Logo 资产与接入（另置 `ITER-0129`）。
+- 不修改任何规则正文、Hook 逻辑、工作流数量或目标项目模板。
 
 ## Acceptance Checklist
 
-- [x] AC1: `.claude/commands/butler/progress.md` 与 `plugins/butler/skills/butler-progress/SKILL.md` 已恢复并保留 `brief`、`talk` / 「口述」、完整九段报告分支，配置字段与 `v4.0.0` 两开关一致。
-- [x] AC2: `workflows/registry.json` 与 `workflows/router-examples.json` 恢复 `progress` 路由项，`.agents/skills/butler-progress` 软链与 `docs/workflows.md`、`openai.yaml` 同步无漂移，`scripts/sync-workflow-registry.py --check` 通过。
-- [x] AC3: `bash scripts/verify-codex-workflows.sh`、`scripts/test-workflow-registry.py`、`scripts/test-goal-host-wiring.py`、`tools/project-config/tests` 与 `scripts/check-markdown-links.py` 全部通过。
-- [x] AC4: `README.md`、`HUMAN_GUIDE.md`、`Coder/README.md`、`docs/codex-compatibility.md` 与 `.ai/OVERVIEW.md` 的工作流列表及数量口径与注册表一致。
+- [x] AC1: `assets/` 产出全部 5 份格式合法的 SVG 与 1 份 `512×512` PNG，配色为深墨 / 银白配暖铜金且无尖角。
+- [x] AC2: `README.md` 顶部使用 `<picture>` 随 `prefers-color-scheme` 自动切换 `assets/logo-dark.svg` 与 `assets/logo-light.svg`，并通过 Markdown 链接校验。
+- [x] AC3: `plugins/butler/.codex-plugin/plugin.json` 正确配置 `brandColor`、`composerIcon`、`logo`、`logoDark` 且全部指向 `plugins/butler/assets/` 内真实文件，通过 `validate_plugin.py` 与 `verify-codex-workflows.sh`。
 
 ## Verification Method
 
-- AC1 / AC3: 运行 `pytest tools/project-config/tests -q` 与 `bash scripts/verify-codex-workflows.sh`。
-- AC2 / AC3: 运行 `scripts/sync-workflow-registry.py --check`、`scripts/test-workflow-registry.py` 与 `scripts/test-goal-host-wiring.py`。
-- AC4: 运行 `scripts/sync-project-overview.py --check --project-root .` 与 `scripts/check-markdown-links.py --root .`。
+- AC1: Python 解析全部 8 份 SVG 的 XML 结构并校验 `assets/logo-icon.png` 的 PNG 头尺寸为 `512×512`。
+- AC2: 运行 `python scripts/check-markdown-links.py --root .`。
+- AC3: 运行 `bash scripts/verify-codex-workflows.sh` 与 `python scripts/test-workflow-registry.py`。
 
 ## External References
 

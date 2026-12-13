@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITER-0129 交付总结 · 新增项目 Logo 资产并接入 README 与 Codex 插件</title>
+  <style>
+    :root {
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --warn: #9a6700;
+      --warn-soft: #fff8c5;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .sheet { max-width: 820px; margin: 0 auto; }
+    header.delivery-head {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem;
+    }
+    header.delivery-head h1 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.35; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      display: inline-flex; align-items: center; padding: 0.15rem 0.6rem;
+      border-radius: 999px; font-size: 0.8rem; font-family: var(--mono);
+      background: var(--accent-soft); color: var(--accent); border: 1px solid transparent;
+    }
+    .chip.level, .chip.date { background: #eef1f5; color: var(--fg-muted); }
+    section.block {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem 1.75rem 1.25rem; margin-bottom: 1rem;
+    }
+    section.block > h2 {
+      margin: 0 0 0.6rem; font-size: 1.05rem;
+      padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+    }
+    section.block :is(p, ul, ol) { margin: 0.5rem 0; }
+    section.block ul { padding-left: 1.3rem; }
+    section.block li { margin: 0.25rem 0; }
+    section.block code { font-family: var(--mono); font-size: 0.88em; background: #eef1f5; padding: 0.05rem 0.35rem; border-radius: 5px; }
+    section.risks { background: var(--warn-soft); border-color: #eed888; }
+    section.risks > h2 { border-bottom-color: #eed888; }
+    section.references { font-size: 0.92rem; }
+    footer.delivery-foot { margin-top: 1.5rem; text-align: center; color: var(--fg-muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="delivery-head">
+      <h1>新增项目 Logo 资产并接入 README 与 Codex 插件</h1>
+      <div class="meta">
+        <span class="chip id">ITER-0129</span>
+        <span class="chip level">迭代交付（小版本）</span>
+        <span class="chip date">收口 2026-12-13</span>
+      </div>
+    </header>
+
+    <section class="block goal">
+      <h2>本次交付目标</h2>
+      <p>为 Butler 确立统一的同心真源视觉标识（深墨 / 银白配暖铜金，无尖角圆弧），交付完整的矢量与 PNG 品牌资产，并接入仓库 <code>README.md</code> 顶部与 Codex 插件元数据。</p>
+    </section>
+
+    <section class="block completed">
+      <h2>已完成内容</h2>
+      <ul>
+        <li>在 <code>assets/</code> 输出 5 份 SVG（深浅纯图形标、单色 <code>currentColor</code> 标、深浅横向字标）与 1 份 <code>512×512</code> 高精 PNG 头像 <code>logo-icon.png</code>。</li>
+        <li>在 <code>README.md</code> 顶部居中通过 <code>&lt;picture&gt;</code> 自动随 GitHub 深浅主题切换 Logo。</li>
+        <li>在 <code>plugins/butler/assets/</code> 放置插件图标并在 <code>plugin.json</code> 配置 <code>brandColor</code>、<code>composerIcon</code>、<code>logo</code> 与 <code>logoDark</code>。</li>
+      </ul>
+    </section>
+
+    <section class="block changes">
+      <h2>关键变更 / 用户可感知变化</h2>
+      <ul>
+        <li>GitHub 仓库首页自动展示深浅自适应的 Butler 品牌徽标。</li>
+        <li>Codex 插件具备品牌色（<code>#C99A3B</code>）、深浅主图标与输入框圆角徽章图标。</li>
+      </ul>
+    </section>
+
+    <section class="block impact">
+      <h2>高层影响范围</h2>
+      <ul>
+        <li>新增 <code>assets/</code>（6 文件）与 <code>plugins/butler/assets/</code>（3 文件）；更新 <code>README.md</code> 与 <code>plugins/butler/.codex-plugin/plugin.json</code>。</li>
+        <li>不改动任何规则正文、Hook 门禁、状态机或目标项目模板。</li>
+      </ul>
+    </section>
+
+    <section class="block verification">
+      <h2>验证方式与结果摘要</h2>
+      <ul>
+        <li>8 份 SVG XML 解析与 <code>512×512</code> PNG 尺寸校验通过。</li>
+        <li><code>verify-codex-workflows.sh</code>（含官方 <code>validate_plugin.py</code>）、<code>test-workflow-registry.py</code> 与 <code>check-markdown-links.py</code> 全通过，3 条证据已归档。</li>
+      </ul>
+    </section>
+
+    <section class="block risks">
+      <h2>已知剩余风险 / 延后事项</h2>
+      <ul>
+        <li>当前执行终端未安装 <code>uv</code>，<code>scripts/verify-ci.sh</code> 的顶层 <code>uv 0.9.28</code> 入口需在安装 <code>uv</code> 的环境补跑。</li>
+      </ul>
+    </section>
+
+    <section class="block references">
+      <h2>引用（只引用路径，不嵌全文）</h2>
+      <ul>
+        <li><code>.ai/iterations/ITER-0129/CONCEPT.md</code></li>
+        <li><code>.ai/iterations/ITER-0129/AC_LIST.md</code></li>
+        <li><code>.ai/iterations/ITER-0129/TECH_PLAN.md</code></li>
+        <li><code>.ai/iterations/ITER-0129/VERIFY_REPORT.md</code></li>
+        <li><code>.ai/iterations/ITER-0129/CHANGELOG.md</code></li>
+        <li><code>.ai/ITERATIONS.md</code></li>
+      </ul>
+    </section>
+
+    <footer class="delivery-foot">
+      固定格式阅读视图 · 引用真源以同名 .md 为准 · butler delivery-summary §9
+    </footer>
+  </main>
+</body>
+</html>
