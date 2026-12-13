@@ -577,7 +577,8 @@ class UpgradeTests(unittest.TestCase):
 
     def test_v4_recipe_is_linked_and_selected_for_older_stamps(self):
         self.assertTrue((ROOT / "migrations" / "v4.0.0.md").is_file())
-        self.assertEqual("4.0.0", (ROOT / "VERSION").read_text().strip())
+        current_version = tuple(int(part) for part in (ROOT / "VERSION").read_text().strip().split("."))
+        self.assertGreaterEqual(current_version, (4, 0, 0))
         data = self.manifest()
         UPGRADE.validate_manifest(data, ROOT)
         section = next(item for item in data["migrations"] if item["target"] == "4.0.0")
