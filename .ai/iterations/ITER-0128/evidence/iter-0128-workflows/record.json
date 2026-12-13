@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0128-workflows",
+  "iteration": "ITER-0128",
+  "ac_ids": [
+    "AC1",
+    "AC2",
+    "AC3"
+  ],
+  "command": {
+    "argv": [
+      "bash",
+      "scripts/verify-codex-workflows.sh"
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:40:43.502Z",
+  "finished_at": "2026-12-13T06:40:44.823Z",
+  "duration_ms": 1321,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 71,
+    "captured_bytes": 71,
+    "sha256": "cb7db39f818beeb577d163026d4a6b8f4283710a443869a7de33bf71cf4c07df",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 101,
+    "captured_bytes": 101,
+    "sha256": "8f72a701b07f09a18b91504dbda4787879a4e4a9ee781dd63961d6e72c3e9d23",
+    "truncated": false
+  }
+}

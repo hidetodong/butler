@@ -1,26 +1,17 @@
 <!-- butler-artifact-template: 1.0.0 artifact=concept -->
-# CONCEPT — ITER-0127 · 把 Grok CLI 做成正式宿主
+# CONCEPT — ITER-0128 · 恢复进度命令并保留口述输出
 
 ## Current Understanding
 
-- Grok 已经能读到本仓库的技能和项目入口，但安装脚本和门禁都不认它。这次把它收成正式宿主：机器上只有 Grok 时也能在别的项目里用 Butler，写文件仍走现有判断，不新写一套规则。
-- 已确认：Grok CLI 要成为和 Claude Code、Codex、Pi 并列的正式宿主，不是只在文档里补一句。
-- 已确认：现在领一个新迭代开始做这件事。
-- 已确认：不新写规则正文，也不为 Grok 再渲染一份规则卡。
-- 已确认：安装时把现有技能软链到用户目录的 Grok 技能目录，不另建一套插件市场。
-- 已确认：第一版接受 Grok 同时读到 CLAUDE.md 和 AGENTS.md，不改三家共用的入口来消掉重复。
-- 已确认：门禁只把 Grok 的 write 和 search_replace 译成现有判断认识的工具名，终端命令仍然不拦截。
-- 已确认：CI 不安装 Grok。换一个没有 Butler 技能目录的项目做人测，证明技能能调用，并且一次应该拒绝的写入被拦住。
-- 已确认：不移动 v4.0.0 标签，也不推 GitLab。
+- 用户明确要求在 `v4.0.0` 主线上恢复 `/butler:progress`（与 `$butler-progress`）只读进度命令，并完整保留此前实现的 `talk` / 「口述」人话与字符图输出能力。
+- 需要同步对齐 `v4.0.0` 架构变更：`butler.config.json` 已移除 `preference` 开关（仅保留 `dangerous`、`independent_review` 与 `profiles`），且业务工作流数量、注册表投影、路由样例与校验测试需一并闭环。
 
 ## Scope
 
-- 安装脚本发现 Grok 时装上机器级技能入口，找不到就跳过，不影响 Claude、Codex、Pi。
-- 把 Grok 写文件的工具名接到现有 Python 门禁。
-- README、使用指南和兼容说明登记 Grok。
-- 用契约测试锁住适配文件，不把 Grok 程序放进 CI。
-- 在另一个没有 Butler 技能目录的项目里做人测。
+- 恢复 `.claude/commands/butler/progress.md` 与 `plugins/butler/skills/butler-progress/SKILL.md`（保留 `brief`、`talk` / 「口述」、完整九段报告三条分支，配置口径对齐 `v4.0.0` 两开关）。
+- 在 `workflows/registry.json`、`workflows/router-examples.json`、`plugins/butler/.codex-plugin/plugin.json` 及 `.agents/skills/butler-progress` 重新注册并同步生成 `openai.yaml`、`docs/workflows.md` 与 `.ai/OVERVIEW.md`。
+- 同步更新校验脚本、单测断言与人读文档（`README.md`、`HUMAN_GUIDE.md`、`Coder/README.md`、`docs/codex-compatibility.md`）。
 
 ## Open Questions / Risks
 
-- N/A
+- 本机终端环境缺少 `uv`，`scripts/verify-ci.sh` 的顶层 `uv` 版本门禁需在带 `uv 0.9.28` 的环境复跑；仓库 `.venv` 下的全量单测与插件校验可直接验证。

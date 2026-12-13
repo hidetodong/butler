@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0128-registry",
+  "iteration": "ITER-0128",
+  "ac_ids": [
+    "AC2",
+    "AC3"
+  ],
+  "command": {
+    "argv": [
+      "python",
+      "scripts/test-workflow-registry.py"
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:40:44.870Z",
+  "finished_at": "2026-12-13T06:40:45.476Z",
+  "duration_ms": 606,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 289,
+    "captured_bytes": 289,
+    "sha256": "16171a1790a6d62c3e208cc8cfa4bc321ac25ac87b96121931b2ff63063775b9",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 2217,
+    "captured_bytes": 2217,
+    "sha256": "c4d583846b3b4bdc0eda4f7a9a9fb22850f5f03c63e0873cc0677caebcf1445e",
+    "truncated": false
+  }
+}

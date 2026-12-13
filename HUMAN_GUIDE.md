@@ -76,7 +76,7 @@ P1 Analysis → P2 Acceptance → P3 Design → P4 Execute → P5 Verify
 2. 在 `~/.claude/CLAUDE.md` 中写入全局配置，让 Claude Code 在所有项目中都能自动发现 butler
 3. 把 butler 的 slash 命令（`.claude/commands/butler/` 命名空间目录，如 `/butler:prd`）整个**软链**到 `~/.claude/commands/butler`，让它们在**所有项目**里都能用——不再只有编辑 butler 仓时才能敲。用软链而非拷贝：butler 仓一加/改命令，全局立即生效、无需重装
 4. 在 `~/.claude/CLAUDE.md` 的全局配置里 `@import` 一行**沟通风格正本**（`communication-style.md`），规定 AI 该怎么跟你说话（语气、详略、说人话）。它跟着 butler 仓走、每个会话常开、跨机器同步；想调说话风格，改这个文件即可
-5. 若检测到 Codex CLI，安装或刷新个人 Butler plugin（Router + 11 个业务 skills + hooks）；未安装 Codex 时明确跳过，不影响前四项
+5. 若检测到 Codex CLI，安装或刷新个人 Butler plugin（Router + 12 个业务 skills + hooks）；未安装 Codex 时明确跳过，不影响前四项
 6. 若检测到 Grok CLI，把 `plugins/butler/skills/` 下的技能目录软链到 `~/.grok/skills/`，不复制技能正文。找不到 Grok 就跳过，不影响前面的安装
 
 Grok 的技能用软链安装到 ~/.grok/skills/，找不到 Grok 就跳过。Grok 会同时读到 CLAUDE.md 和 AGENTS.md。
@@ -97,7 +97,7 @@ Grok 的技能用软链安装到 ~/.grok/skills/，找不到 Grok 就跳过。Gr
 
 ### Codex 支持状态
 
-v2.15.0 起，`./scripts/setup.sh` 同时安装 Claude 与 Codex 的机器级能力；现在也可用 `/butler:setup` / `$butler-setup` 显式调用同一脚本。基地车首次部署和 `/butler:upgrade` 会用同一渲染器维护项目根的 `CLAUDE.md` + `AGENTS.md`，两份项目特定约束各自保留。`plugins/butler/` 当前包含 Router + 11 个业务 skills、PreToolUse 门禁与 PostToolUse 提醒；安装后新开 Codex 会话，并在首次启用时审阅、信任 hook。
+v2.15.0 起，`./scripts/setup.sh` 同时安装 Claude 与 Codex 的机器级能力；现在也可用 `/butler:setup` / `$butler-setup` 显式调用同一脚本。基地车首次部署和 `/butler:upgrade` 会用同一渲染器维护项目根的 `CLAUDE.md` + `AGENTS.md`，两份项目特定约束各自保留。`plugins/butler/` 当前包含 Router + 12 个业务 skills、PreToolUse 门禁与 PostToolUse 提醒；安装后新开 Codex 会话，并在首次启用时审阅、信任 hook。
 
 兼容边界：
 
@@ -115,7 +115,7 @@ v2.15.0 起，`./scripts/setup.sh` 同时安装 Claude 与 Codex 的机器级能
 bash scripts/verify-ci.sh
 ```
 
-入口会拒绝不匹配的 uv 版本，并使用仓库提交的 Python 版本与 `uv.lock`，不会在每次测试时临时解析 pytest/PyYAML 最新版。Codex plugin 和 Router + 11 个业务 skills 使用 `tools/codex-validators/` 中按 OpenAI Codex commit、SHA-256 与 Apache-2.0 许可证固定的官方 validator 快照；安装器需要的三份 plugin-creator 脚本也钉在同一处。空 HOME 的 CI 用这份快照，不读 runner 家里的 Codex。
+入口会拒绝不匹配的 uv 版本，并使用仓库提交的 Python 版本与 `uv.lock`，不会在每次测试时临时解析 pytest/PyYAML 最新版。Codex plugin 和 Router + 12 个业务 skills 使用 `tools/codex-validators/` 中按 OpenAI Codex commit、SHA-256 与 Apache-2.0 许可证固定的官方 validator 快照；安装器需要的三份 plugin-creator 脚本也钉在同一处。空 HOME 的 CI 用这份快照，不读 runner 家里的 Codex。
 
 GitHub Actions 在 Linux 与 macOS 上运行同一入口，最终汇总 check 名固定为 **`Butler required checks`**。仓库管理员应先让 workflow 至少运行一次，再到 `main` 的 Ruleset/Branch protection 中把这个精确名称设为 required，并从设置页或只读 GitHub API 复核。
 

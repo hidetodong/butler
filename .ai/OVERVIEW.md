@@ -8,7 +8,7 @@
 - 规则源版本：**4.0.0**
 - 当前 active 里程碑：none
 - 当前 active 迭代：none
-- 累计里程碑 16 个、迭代 127 个（台账热表各留 16 / 20 行，其余在 `.ai/history/` 冷分片）
+- 累计里程碑 16 个、迭代 128 个（台账热表各留 16 / 20 行，其余在 `.ai/history/` 冷分片）
 
 ## 里程碑时间线
 
@@ -63,6 +63,7 @@
 | ideation | `/butler:ideation` | `$butler-ideation` | normal | `Coder/50_Extension_Ideation/ideation-engine.md` |
 | loop | `/butler:loop` | `$butler-loop` | high | `Coder/55_Extension_ConvergenceLoop/convergence-loop-engine.md` |
 | dangerous | `/butler:dangerous` | `$butler-dangerous` | high | `Coder/65_Extension_Dangerous/dangerous-engine.md` |
+| progress | `/butler:progress` | `$butler-progress` | normal | `.claude/commands/butler/progress.md` |
 | iteration | `/butler:iteration` | `$butler-iteration` | normal | `Coder/20_Workflow_Lifecycle/iteration-intake.md` |
 
 ## 驻留工具清单
@@ -81,6 +82,7 @@
 | `tools/explore-dogfood/` | explore-dogfood |
 | `tools/goal-assurance/` | Goal Assurance |
 | `tools/handoff/` | Handoff Tool |
+| `tools/inbox/` | — |
 | `tools/intake/` | intake — 三层录入契约的写盘者 |
 | `tools/iteration-intake/` | — |
 | `tools/mile0009-e2e/` | MILE-0009 End-to-End |

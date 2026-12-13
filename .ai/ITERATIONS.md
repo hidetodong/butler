@@ -5,11 +5,12 @@
 
 ## 最近迭代
 
-ITER-0127 收口：Grok 接成正式宿主。技能用软链安装，写文件仍走现有门禁。版本号仍是 4.0.0，没有提交。
+ITER-0128 收口：在 v4.0.0 基线上恢复 `/butler:progress`（含 `talk` / 「口述」字符图输出），对齐两开关配置与 12 个业务工作流投影。
 
 current: none
 | 迭代号 | 标题 | 状态 | 开启 | 收口 | 所属 milestone | 交付 |
 |---|---|---|---|---|---|---|
+| ITER-0128 | 恢复进度命令并保留口述输出 | closed | 2026-12-13 | 2026-12-13 | — | .ai/deliveries/ITER-0128-restore-progress-oral-output.md |
 | ITER-0127 | 把 Grok CLI 做成正式宿主 | closed | 2026-10-21 | 2026-10-24 | — | .ai/deliveries/ITER-0127-grok-cli-host.md |
 | ITER-0126 | 写好 v4.0.0 升级配方 | closed | 2026-10-21 | 2026-10-21 | MILE-0016 | .ai/deliveries/ITER-0126-v4-upgrade-recipe.md |
 | ITER-0125 | 升级器补上删除与移动 | closed | 2026-10-20 | 2026-10-21 | MILE-0016 | .ai/deliveries/ITER-0125-upgrade-delete-move.md |
@@ -29,6 +30,5 @@ current: none
 | ITER-0111 | 领域治理接线与真实 dogfood（MILE-0015 R5） | closed | 2026-08-17 | 2026-08-17 | MILE-0015 | .ai/deliveries/ITER-0111-domain-governance-wiring.md |
 | ITER-0110 | 最小可执行领域合同与双冲突试点（MILE-0015 R4） | closed | 2026-08-05 | 2026-08-13 | MILE-0015 | .ai/deliveries/ITER-0110-minimal-domain-contract.md |
 | ITER-0109 | 上下文映射与主链转换合同（MILE-0015 R3） | closed | 2026-07-31 | 2026-07-31 | MILE-0015 | .ai/deliveries/ITER-0109-main-chain-context-map.md |
-| ITER-0108 | 上下文预算与渐进注入（MILE-0015 R2） | closed | 2026-07-31 | 2026-07-31 | MILE-0015 | .ai/deliveries/ITER-0108-progressive-context-loading.md |
 
 > 备注：ITER-0001 是迭代机制上线前完成的任务，回溯补号；其交付文件沿用上线前的日期命名，不回溯重命名。迭代机制自 ITER-0002 起正式生效。

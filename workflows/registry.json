@@ -146,7 +146,10 @@
       },
       "routing": {
         "priority": 50,
-        "negative_triggers": [],
+        "negative_triggers": [
+          "project status",
+          "项目进度"
+        ],
         "conflicts_with": [],
         "prerequisites": []
       }
@@ -428,6 +431,44 @@
       "routing": {
         "priority": 100,
         "negative_triggers": [],
+        "conflicts_with": [],
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "progress",
+      "rule_source": ".claude/commands/butler/progress.md",
+      "risk": "normal",
+      "allow_implicit_invocation": true,
+      "semantic_triggers": [
+        "progress",
+        "进度",
+        "项目进度",
+        "current status",
+        "当前状态",
+        "how is it going"
+      ],
+      "legacy_aliases": [],
+      "claude": {
+        "name": "/butler:progress",
+        "path": ".claude/commands/butler/progress.md",
+        "description": "只读聚合当前项目的 Butler 进度。留空是九段报告，brief 是一行摘要，talk 或口述是人话和字符图",
+        "default_prompt": "Use /butler:progress for this Butler workflow."
+      },
+      "codex": {
+        "name": "$butler-progress",
+        "path": "plugins/butler/skills/butler-progress/SKILL.md",
+        "description": "Show structured progress for the current Butler-enabled project. Default is the full report, brief is one line, and talk or 口述 is a spoken summary with a character chart. Use when the user asks for project progress, status overview, current state, or how things are going in a Butler project.",
+        "display_name": "Butler Progress",
+        "short_description": "Show structured project progress at a glance",
+        "default_prompt": "Use $butler-progress to see the current project progress."
+      },
+      "routing": {
+        "priority": 50,
+        "negative_triggers": [
+          "review changes",
+          "代码复核"
+        ],
         "conflicts_with": [],
         "prerequisites": []
       }

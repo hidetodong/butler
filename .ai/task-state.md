@@ -2,9 +2,9 @@
 
 - 当前迭代：无 active
 - 当前里程碑：无 active
-- 阶段：已收口
-- 状态：Grok 已接成正式宿主。技能软链、门禁翻译、三份文档和本机会话都有通过证据。不提交，不切版。
-- 下一动作：无。要提交或推送时另说。
+- 阶段：Iteration Closed
+- 状态：ITER-0128 已收口。在 v4.0.0 基线上恢复 `/butler:progress`（含口述输出），交付见 `.ai/deliveries/ITER-0128-restore-progress-oral-output.md`。
+- 下一动作：切 v4.1.0 发布，再推进 ITER-0129（项目 Logo 资产与接入）。
 
 # Goal Calibration
 

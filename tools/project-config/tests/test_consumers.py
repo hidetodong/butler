@@ -12,7 +12,9 @@ READERS = (
     "Coder/65_Extension_Dangerous/dangerous-engine.md",
     "Coder/62_Extension_Agents/independent-review.md",
     ".claude/commands/butler/dangerous.md",
+    ".claude/commands/butler/progress.md",
     "plugins/butler/skills/butler-dangerous/SKILL.md",
+    "plugins/butler/skills/butler-progress/SKILL.md",
     "plugins/butler/skills/butler-review/SKILL.md",
     "templates/rule-card.md",
 )
@@ -49,6 +51,7 @@ class ConsumerContractTests(unittest.TestCase):
     def test_commands_surface_source_conflicts_and_legacy_write_boundary(self):
         for relative in (
             ".claude/commands/butler/dangerous.md",
+            ".claude/commands/butler/progress.md",
         ):
             with self.subTest(relative=relative):
                 text = self.text(relative)

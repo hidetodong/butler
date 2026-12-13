@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0128-consumers",
+  "iteration": "ITER-0128",
+  "ac_ids": [
+    "AC1",
+    "AC3"
+  ],
+  "command": {
+    "argv": [
+      "python",
+      "-m",
+      "pytest",
+      "tools/project-config/tests",
+      "-q"
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:40:45.523Z",
+  "finished_at": "2026-12-13T06:40:47.263Z",
+  "duration_ms": 1741,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 99,
+    "captured_bytes": 99,
+    "sha256": "9699f4a724b7fa436eaef90156e3c7741fea6097b21d5254d60ad44a226d62e6",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 0,
+    "captured_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "truncated": false
+  }
+}

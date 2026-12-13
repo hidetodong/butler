@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "evidence_id": "iter-0128-wiring-links",
+  "iteration": "ITER-0128",
+  "ac_ids": [
+    "AC3",
+    "AC4"
+  ],
+  "command": {
+    "argv": [
+      "bash",
+      "-c",
+      "python scripts/test-goal-host-wiring.py && python scripts/check-markdown-links.py --root ."
+    ],
+    "cwd": "."
+  },
+  "started_at": "2026-12-13T06:40:47.306Z",
+  "finished_at": "2026-12-13T06:40:47.913Z",
+  "duration_ms": 607,
+  "process_exit_code": 0,
+  "outcome": "passed",
+  "stdout": {
+    "path": "stdout.log",
+    "bytes": 50,
+    "captured_bytes": 50,
+    "sha256": "f06ae0c5e2d1e0725edf97b743797a204f26a1e2243de98ed048172204904b49",
+    "truncated": false
+  },
+  "stderr": {
+    "path": "stderr.log",
+    "bytes": 105,
+    "captured_bytes": 105,
+    "sha256": "46f05af99b22dfedb182a4b733f5ca22359ca7d4b617917975c84ed5c88d83ee",
+    "truncated": false
+  }
+}

@@ -289,6 +289,7 @@ Decision Map 只记录“为什么这样选”的理由、证据和历史，不�
 |---|---|---|
 | 原始需求来自多处，需要先扫描和分类 | 需求收件箱 | `/butler:inbox` · `$butler-inbox` |
 | 一份产品文档需要拆成可独立版本化的需求 | PRD 管理 | `/butler:prd` · `$butler-prd` |
+| 想看当前 Milestone、Iteration、验收和风险 | 进度总览 | `/butler:progress` · `$butler-progress`。`talk` 或「口述」用人话和字符图讲同一份进度 |
 | 需要复核代码、方案或验收覆盖 | Review | `/butler:review` · `$butler-review` |
 | 另一个 Agent 已完成旁路工作，需要接回主线 | Sidework receipt | 提供 `.ai/sidework/` 回执路径 |
 | 常规纠错不足，需要有上限的持续探测和修正 | Loop | `/butler:loop` · `$butler-loop` |
